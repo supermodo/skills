@@ -9,6 +9,13 @@ contracts), **PATCH** = fixes and wording. `1.0.0` will mean the config
 schema (`configVersion`), the docs convention, and the protocol contracts
 are stable — from then on breaking those is a MAJOR with a migration path.
 
+## [0.10.1] - 2026-11-30
+
+### Fixed
+- Model planning no longer crashes with "basename is not defined" when the
+  agent roster holds roles declaring `job:` — the case for every roster
+  migrated by the 0.10.0 upgrade.
+
 ## [0.10.0] - 2026-11-08
 
 ### Added
