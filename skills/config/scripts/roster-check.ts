@@ -10,7 +10,7 @@
 // roster dir may hold a user's unrelated agents) and are left alone.
 
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join, resolve, relative } from "node:path";
+import { basename, join, resolve, relative } from "node:path";
 import { parseJsonc } from "./jsonc.ts";
 import { SHIPPED_CLASSES, isProjectClassName, isShippedClass, projectClassMap } from "./multimodel.ts";
 

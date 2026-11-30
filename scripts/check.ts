@@ -8,6 +8,7 @@ import { join, dirname, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { stripJsonc } from "../skills/config/scripts/jsonc.ts";
+import { readRoster } from "../skills/config/scripts/roster-check.ts";
 
 
 const EXPECTED = [
@@ -838,7 +839,16 @@ const checkRosterFixtures = (root: string, skillsDir: string): Result => {
   const failed = run("fail");
   const expected = ['fail/implementer.md: "model:" is not allowed', 'fail/implementer.md: "effort:" is not allowed', "fail/implementer.md: category", 'fail/typo.md: job "advesary" is not a shipped class'];
   const missing = expected.filter((n) => !failed.stderr.includes(n));
+  // readRoster is the broker's path (every model-planning call); the CLI above
+  // never reaches it, so exercise it directly on the pass set's two roles.
+  const roles = ((): string => {
+    try { return readRoster(fixtureRoot, "pass").map((r) => `${r.stem}:${r.job}`).join(","); }
+    catch (e) { return `threw: ${String(e)}`; }
+  })();
   return merge(
+    roles === "reviewer-api:adversary,security:s-security-audit"
+      ? ok("readRoster returns the roster's roles by stem and job, skipping unrelated agents (the check can fail)")
+      : fail(`readRoster on scripts/fixtures/roster/pass returned ${roles}`),
     pass.okRun ? ok("roster-check accepts roles, project-class roles and unrelated agents (the check can fail)")
       : fail(`roster-check REJECTED scripts/fixtures/roster/pass: ${pass.stderr.trim()}`),
     failed.okRun ? fail("roster-check ACCEPTED scripts/fixtures/roster/fail (engine keys in a role, misspelt class)")
