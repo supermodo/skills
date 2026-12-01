@@ -1500,6 +1500,7 @@ const EXPECTED_RELEASE_STATE: readonly string[] = [
   // the version is data, never a pattern
   "buildmeta-not-a-regex=string-compare",
   "buildmeta-heading-literal=literal",
+  "notes-under-noclobber=extracted",
   // tag style is the project's
   "tag-default-lightweight=git tag v1.0.1",
   "tag-annotated=git tag -a v1.0.1 -m 'release: v1.0.1'",

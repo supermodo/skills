@@ -854,9 +854,12 @@ type PlanInput = {
 // is allowed to contain `+` and `.`, which are ERE metacharacters: the heading
 // `## [1.0.1+build.7]` never matched its own regex and the publish step
 // received an EMPTY notes file — with nothing anywhere saying so.
+// `>|`, not `>`: mktemp has already CREATED the file, so a shell with
+// noclobber set (`set -C`) refuses a plain `>` and the release is never
+// published. `>|` is POSIX and overwrites with or without noclobber.
 const notesBlock = (p: PlanInput): readonly string[] => [
   "NOTES=$(mktemp)",
-  `awk -v h=${q(`## [${p.version}]`)} 'index($0,h)==1{f=1;next}/^## \\[/{f=0}f' ${qp(p.c.changelog)} > "$NOTES"`,
+  `awk -v h=${q(`## [${p.version}]`)} 'index($0,h)==1{f=1;next}/^## \\[/{f=0}f' ${qp(p.c.changelog)} >| "$NOTES"`,
 ];
 
 // No inline comments on generated command lines. The reader cannot tell a

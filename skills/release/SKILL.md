@@ -325,7 +325,8 @@ it did not is to look:
 - the push carries the branch and exactly ONE tag, this release's — never
   every tag at once;
 - the changelog entry is extracted into a fresh `mktemp` file, never a fixed
-  path, for whatever publishes the release — the project's own
+  path, written with `>|` so a shell with `noclobber` set cannot refuse the
+  file `mktemp` already created, for whatever publishes the release — the project's own
   `publish-release` command, never a CLI this skill guessed;
 
 - the back-merge into the dev branch closes the release — it is part of the
