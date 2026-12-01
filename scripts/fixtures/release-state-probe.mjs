@@ -962,6 +962,15 @@ template-version: 1.0.0
   row("buildmeta-not-a-regex", notes.some((c) => c.includes("index($0,h)==1")) ? "string-compare" : "REGEX");
   row("buildmeta-heading-literal",
     notes.some((c) => c.includes("-v h='## [1.0.1+build.7]'")) ? "literal" : "MISSED");
+  // The rendered commands are RUN, under noclobber: mktemp creates the file,
+  // so a plain `>` is refused there and the release is never published.
+  const extracted = (() => {
+    try {
+      return execFileSync("sh", ["-c", ["set -C", ...notes, 'cat "$NOTES"', 'rm -f "$NOTES"'].join("\n")],
+        { cwd: r, env: ENV, stdio: ["ignore", "pipe", "pipe"] }).toString();
+    } catch { return ""; }
+  })();
+  row("notes-under-noclobber", extracted.includes("- the entry") ? "extracted" : "REFUSED");
 }
 
 // --- 26. tag style is the project's ---------------------------------------
