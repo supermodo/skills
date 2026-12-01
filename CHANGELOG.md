@@ -9,6 +9,14 @@ contracts), **PATCH** = fixes and wording. `1.0.0` will mean the config
 schema (`configVersion`), the docs convention, and the protocol contracts
 are stable — from then on breaking those is a MAJOR with a migration path.
 
+## [0.10.2] - 2026-12-01
+
+### Fixed
+- Release publishing no longer fails in shells with `noclobber` set. The
+  commands `release` prints wrote the changelog entry into a temp file that
+  already existed, which such a shell refuses — so the release was never
+  published.
+
 ## [0.10.1] - 2026-11-30
 
 ### Fixed
